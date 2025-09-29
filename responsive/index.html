@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>USA Lovak</title>
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #ecf0f1;
+      --accent-color: #3498db;
+      --text-color: #333;
+      --border-radius: 6px;
+      --font-size: 16px;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: var(--font-size);
+      color: var(--text-color);
+      background-color: var(--secondary-color);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: var(--primary-color);
+    }
+
+    select {
+      font-size: var(--font-size);
+      padding: 6px 10px;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--primary-color);
+      background-color: white;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card img {
+      max-width: 100%;
+      border-radius: var(--border-radius);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      color: var(--accent-color);
+    }
+
+    .card p {
+      margin: 6px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>USA Lovak</h1>
+  <label for="order">Rendezés:</label>
+  <select id="order">
+    <option value="">Alapértelmezett</option>
+    <option value="state-asc">Állam ↑</option>
+    <option value="state-desc">Állam ↓</option>
+    <option value="year-asc">Év ↑</option>
+    <option value="year-desc">Év ↓</option>
+  </select>
+
+  <div id="grid" class="grid"></div>
+
+  <script>
+    "use strict"
+    function getApiUrl(order = "") {
+      const baseUrl = window.location.href.replace('responsive', 'backend') + "/api/horses";
+      const url = new URL(baseUrl);
+      if (order) url.searchParams.set('order', order);
+      return url.toString();
+    }
+
+    async function loadData(order = "") {
+      const grid = document.getElementById("grid");
+      grid.replaceChildren();
+      let url = getApiUrl();
+
+      try {
+        const response = await fetch(url);
+        const result = await response.json();
+        for (const horse of result.data) {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const img = document.createElement("img");
+          img.src = "img/" + horse.img;
+          img.alt = horse.breed;
+          card.append(img);
+
+          const title = document.createElement("h3");
+          title.textContent = horse.breed;
+          card.append(title);  
+
+          const state = document.createElement("p");
+          state.textContent = "Állam: " + horse.state;
+          card.append(state);
+
+          const year = document.createElement("p");
+          year.textContent = "Év: " + horse.year;
+          card.append(year);
+
+          const desc = document.createElement("p");
+          desc.textContent = horse.description;
+          card.append(desc);
+
+          grid.append(card);
+        }
+      } catch (error) {
+        console.error("Hiba történt az adatok betöltésekor:", error);
+      }
+    }
+
+    document.getElementById("order").addEventListener("change", function() {
+      loadData(this.value);
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

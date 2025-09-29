@@ -1,0 +1,130 @@
+openapi: 3.0.0
+info:
+  title: USA Lovak API
+  version: 1.0.0
+  description: API az Egyesült Államok államaihoz kapcsolódó hivatalos vagy történelmi
+    jelentőségű lófajták lekérdezésére.
+
+servers:
+  - url: http://backend.vm1.test
+    description: VM1 backend
+  - url: http://backend.vm2.test
+    description: VM2 backend
+  - url: http://backend.vm3.test
+    description: VM3 backend
+  - url: http://backend.vm4.test
+    description: VM4 backend
+  - url: http://backend.vm5.test
+    description: VM5 backend
+  - url: http://backend.vm6.test
+    description: VM6 backend
+paths:
+  /api/horses:
+    get:
+      operationId: horses.index
+      parameters:
+      - description: Adatok rendezése állam vagy év szerint.
+        in: query
+        name: order
+        required: false
+        schema:
+          enum:
+          - state-asc
+          - state-desc
+          - year-asc
+          - year-desc
+          type: string
+            
+        examples:
+          state-asc:
+            summary: Állam szerint növekvő sorrend
+            value: state-asc
+          state-desc:
+            summary: Állam szerint csökkenő sorrend
+            value: state-desc
+          year-asc:
+            summary: Év szerint növekvő sorrend
+            value: year-asc
+          year-desc:
+            summary: Év szerint csökkenő sorrend
+            value: year-desc
+
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    items:
+                      $ref: '#/components/schemas/Horse'
+                    type: array
+              examples:
+                state-asc:
+                  summary:  Állam szerint növekvő sorrend
+                  value: {"data":[{"id":"1","state":"Alabama","breed":"Racking Horse","description":"The Racking Horse is a breed of horse known for its ambling gait. The breed association is headquartered in Decatur, Alabama.","img":"1024px-Horseicon.svg.png","year":"1975"},{"id":"2","state":"Florida","breed":"Florida Cracker Horse","description":"The Florida Cracker Horse was first brought to what is now Florida in the 1500s by Spanish explorers, and it played a large part in the development of the state's cattle and general agriculture industries.","img":"Remington_A_cracker_cowboy.jpg","year":"2008"},{"id":"3","state":"Idaho","breed":"Appaloosa","description":"The Appaloosa has made a substantial contribution to Idaho history, mainly through its association with the Nez Perce Indian tribe.","img":"THIEL_619.jpg","year":"1975"},{"id":"4","state":"Kentucky","breed":"Thoroughbred","description":"The Thoroughbred is the center of a multi-billion dollar breeding and racing industry in Kentucky.","img":"Horseracing_Churchill_Downs.jpg","year":"1996"},{"id":"5","state":"Maryland","breed":"Thoroughbred","description":"Maryland has a long history of breeding and racing Thoroughbreds, and today maintains an extensive network of breeding farms, training centers and racecourses.","img":"Horse-racing-4.jpg","year":"2003"},{"id":"6","state":"Massachusetts","breed":"Morgan","description":"The foundation sire of the Morgan breed, named Figure, was born in West Springfield, Massachusetts in 1789.","img":"American_Morgan_Horse_cropped.jpg","year":"1970"},{"id":"7","state":"Missouri","breed":"Missouri Fox Trotter","description":"The Fox Trotter is a gaited breed developed in the Missouri Ozarks.","img":"Quick_Trigger_Missouri_Fox_Trotter.jpg","year":"2002"},{"id":"8","state":"New Jersey","breed":"Horse (state animal)","description":"As of the designation of the horse as the state animal, New Jersey contained over 4,500 horse farms housing almost 40,000 horses and played host to a horse industry that extensively contributed to the preservation of natural lands in the state.","img":"Mangalarga_Marchador.jpg","year":"1977"},{"id":"9","state":"North Carolina","breed":"Colonial Spanish Mustang","description":"This state breed references the Banker horse of the Outer Banks, descended from Spanish stock.","img":"SpanishMustangsOfCorolla.jpg","year":"2010"},{"id":"10","state":"North Dakota","breed":"Nokota (honorary equine)","description":"The Nokota developed in the badlands of southwestern North Dakota, and are named after the Nakota Indian tribe that inhabited the area.","img":"Nokota_Horses.jpg","year":"1993"},{"id":"11","state":"South Carolina","breed":"Carolina Marsh Tacky","description":"The Marsh Tacky was developed in the swampy Low Country region of South Carolina, and has played an integral part in the state's history.","img":"Carolina_Marsh_Tacky.jpg","year":"2010"},{"id":"12","state":"Tennessee","breed":"Tennessee Walking Horse","description":"The Tennessee Walker is a gaited breed initially developed in middle Tennessee.","img":"MiltonHorseShow.jpg","year":"2000"},{"id":"13","state":"Texas","breed":"American Quarter Horse","description":"The history of the Quarter Horse is closely intertwined with that of Texas, where the breed was used for ranching and racing. The American Quarter Horse Association is headquartered in Amarillo, Texas.","img":"Buckskin_mare_left_flank.jpg","year":"2009"},{"id":"14","state":"Vermont","breed":"Morgan (state animal)","description":"The Morgan breed was developed mainly in Vermont, where the founding stallion, Figure, lived most of his life and died in 1821.","img":"American_Morgan_Horse_cropped.jpg","year":"1961"}]}
+                year-desc:
+                  summary: Év szerint csökkenő sorrend
+                  value: {"data":[{"id":"9","state":"North Carolina","breed":"Colonial Spanish Mustang","description":"This state breed references the Banker horse of the Outer Banks, descended from Spanish stock.","img":"SpanishMustangsOfCorolla.jpg","year":"2010"},{"id":"11","state":"South Carolina","breed":"Carolina Marsh Tacky","description":"The Marsh Tacky was developed in the swampy Low Country region of South Carolina, and has played an integral part in the state's history.","img":"Carolina_Marsh_Tacky.jpg","year":"2010"},{"id":"13","state":"Texas","breed":"American Quarter Horse","description":"The history of the Quarter Horse is closely intertwined with that of Texas, where the breed was used for ranching and racing. The American Quarter Horse Association is headquartered in Amarillo, Texas.","img":"Buckskin_mare_left_flank.jpg","year":"2009"},{"id":"2","state":"Florida","breed":"Florida Cracker Horse","description":"The Florida Cracker Horse was first brought to what is now Florida in the 1500s by Spanish explorers, and it played a large part in the development of the state's cattle and general agriculture industries.","img":"Remington_A_cracker_cowboy.jpg","year":"2008"},{"id":"5","state":"Maryland","breed":"Thoroughbred","description":"Maryland has a long history of breeding and racing Thoroughbreds, and today maintains an extensive network of breeding farms, training centers and racecourses.","img":"Horse-racing-4.jpg","year":"2003"},{"id":"7","state":"Missouri","breed":"Missouri Fox Trotter","description":"The Fox Trotter is a gaited breed developed in the Missouri Ozarks.","img":"Quick_Trigger_Missouri_Fox_Trotter.jpg","year":"2002"},{"id":"12","state":"Tennessee","breed":"Tennessee Walking Horse","description":"The Tennessee Walker is a gaited breed initially developed in middle Tennessee.","img":"MiltonHorseShow.jpg","year":"2000"},{"id":"4","state":"Kentucky","breed":"Thoroughbred","description":"The Thoroughbred is the center of a multi-billion dollar breeding and racing industry in Kentucky.","img":"Horseracing_Churchill_Downs.jpg","year":"1996"},{"id":"10","state":"North Dakota","breed":"Nokota (honorary equine)","description":"The Nokota developed in the badlands of southwestern North Dakota, and are named after the Nakota Indian tribe that inhabited the area.","img":"Nokota_Horses.jpg","year":"1993"},{"id":"8","state":"New Jersey","breed":"Horse (state animal)","description":"As of the designation of the horse as the state animal, New Jersey contained over 4,500 horse farms housing almost 40,000 horses and played host to a horse industry that extensively contributed to the preservation of natural lands in the state.","img":"Mangalarga_Marchador.jpg","year":"1977"},{"id":"1","state":"Alabama","breed":"Racking Horse","description":"The Racking Horse is a breed of horse known for its ambling gait. The breed association is headquartered in Decatur, Alabama.","img":"1024px-Horseicon.svg.png","year":"1975"},{"id":"3","state":"Idaho","breed":"Appaloosa","description":"The Appaloosa has made a substantial contribution to Idaho history, mainly through its association with the Nez Perce Indian tribe.","img":"THIEL_619.jpg","year":"1975"},{"id":"6","state":"Massachusetts","breed":"Morgan","description":"The foundation sire of the Morgan breed, named Figure, was born in West Springfield, Massachusetts in 1789.","img":"American_Morgan_Horse_cropped.jpg","year":"1970"},{"id":"14","state":"Vermont","breed":"Morgan (state animal)","description":"The Morgan breed was developed mainly in Vermont, where the founding stallion, Figure, lived most of his life and died in 1821.","img":"American_Morgan_Horse_cropped.jpg","year":"1961"}]}
+
+          description: Sikeres válasz
+          examples:
+      summary: Lovak listázása
+  /api/horses/{id}:
+    get:
+      operationId: horses.show
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Horse'
+              example: {"data":{"id":"4","state":"Kentucky","breed":"Thoroughbred","description":"The Thoroughbred is the center of a multi-billion dollar breeding and racing industry in Kentucky.","img":"Horseracing_Churchill_Downs.jpg","year":"1996"}}
+          description: Sikeres válasz
+      summary: Ló adatainak lekérése azonosító alapján
+  /api/horses/{state}:
+    get:
+      summary: Ló lekérdezése állam alapján
+      operationId: horses.state
+      tags:
+      - Lovak
+      parameters:
+      - name: state
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Az állam neve (pl. Texas)
+      responses:
+        '200':
+          description: Sikeres válasz egy adott államhoz tartozó lóról
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Horse'
+              example: {"data":{"id":"13","state":"Texas","breed":"American Quarter Horse","description":"The history of the Quarter Horse is closely intertwined with that of Texas, where the breed was used for ranching and racing. The American Quarter Horse Association is headquartered in Amarillo, Texas.","img":"Buckskin_mare_left_flank.jpg","year":"2009"}}
+
+components:
+  schemas:
+    Horse:
+      type: object
+      properties:
+        id:
+          type: string
+        description:
+          type: string
+        breed:
+          type: string
+        img:
+          type: string
+        state:
+          type: string
+        year:
+          type: string
